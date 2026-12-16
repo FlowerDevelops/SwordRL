@@ -1,10 +1,11 @@
 #include <stdio.h>
 #include "swordsim.h"
+#include "combo.h"
 
 int main(void)
 {
     Simconfig cfg = sim_config_default();
-    cfg.seed = 65456456456;
+    cfg.seed = 1; // TODO: randomize this
     cfg.log_enabled = false;
 
     // Training loop
@@ -14,6 +15,8 @@ int main(void)
 
         Sim *sim = sim_create(&cfg);
         if(!sim) return 1;
+
+        ComboState combo = {0};
 
         // 0 is ML model
         // 1 is Bot
@@ -30,7 +33,8 @@ int main(void)
 
             sim_step(sim, in0, in1);
 
-            set_score(&score, obs);
+            update_combo(&combo, sim, 0);
+            set_score(&score, &combo, obs);
         }
     }
 }
