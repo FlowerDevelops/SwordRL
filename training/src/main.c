@@ -35,7 +35,7 @@ int main(void)
             sim_step(sim, in0, in1);
 
             update_combo(&combo, sim, 0);
-            set_score(&score, &combo, *o0); // o0 is the RL/ML bot
+            set_score(&score, &combo, *o0, sim); // o0 is the RL/ML bot
         }
     }
 }
