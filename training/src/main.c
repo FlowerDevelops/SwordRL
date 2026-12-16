@@ -1,15 +1,16 @@
 #include <stdio.h>
 #include "swordsim.h"
 #include "combo.h"
+#include "training.h"
 
 int main(void)
 {
-    Simconfig cfg = sim_config_default();
+    SimConfig cfg = sim_config_default();
     cfg.seed = 1; // TODO: randomize this
     cfg.log_enabled = false;
 
     // Training loop
-    while (true)
+    while (1)
     {
         int score = 0;
 
@@ -22,7 +23,7 @@ int main(void)
         // 1 is Bot
         while (!sim->over) // While the match isnt over
         {
-            SimObservation o0, o1; // The two simulated players
+            SimObservation *o0, *o1; // The two simulated players
             sim_observe(sim, 0, o0);
             sim_observe(sim, 1, o1);
 
@@ -34,7 +35,7 @@ int main(void)
             sim_step(sim, in0, in1);
 
             update_combo(&combo, sim, 0);
-            set_score(&score, &combo, obs);
+            set_score(&score, &combo, *o0); // o0 is the RL/ML bot
         }
     }
 }

@@ -1,11 +1,13 @@
 #include <math.h>
 #include "combo.h"
 
-void set_score(int *score, SimObservation obs)
-{
-    int aim_grade = grade_aim(obs);
+int grade_aim(ComboState *combo, SimObservation obs);
+int grade_combo(ComboState *combo, SimObservation obs);
+int grade_hit(SimObservation obs);
 
-    *score = aim_grade;
+void set_score(int *score, ComboState *combo, SimObservation obs)
+{
+    *score = grade_aim(combo, obs) + grade_combo(combo, obs) + grade_hit(obs);
 }
 
 int grade_aim(ComboState *combo, SimObservation obs)
@@ -52,5 +54,11 @@ int grade_combo(ComboState *combo, SimObservation obs)
     if (combo->ticks_since_attack <= 5)
         return 10;
 
+    return 0;
+}
+
+int grade_hit(SimObservation obs)
+{
+    
     return 0;
 }

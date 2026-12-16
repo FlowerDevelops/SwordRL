@@ -1,0 +1,4 @@
+CompileFlags:
+  Add:
+    - -Itraining/src/include
+    - -Isimulator/include
