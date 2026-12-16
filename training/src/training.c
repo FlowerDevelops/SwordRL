@@ -1,16 +1,16 @@
 #include <math.h>
 #include "combo.h"
 
-int grade_aim(ComboState *combo, SimObservation obs);
+int grade_aim(SimObservation obs);
 int grade_combo(ComboState *combo, SimObservation obs);
 int grade_hit(SimObservation obs);
 
 void set_score(int *score, ComboState *combo, SimObservation obs)
 {
-    *score = grade_aim(combo, obs) + grade_combo(combo, obs) + grade_hit(obs);
+    *score = grade_aim(obs) + grade_combo(combo, obs) + grade_hit(obs);
 }
 
-int grade_aim(ComboState *combo, SimObservation obs)
+int grade_aim(SimObservation obs)
 {
     float yaw_error = fabsf(obs.aim.yaw_err_center);
     float pitch_error = fabsf(obs.aim.pitch_err_center);
@@ -59,6 +59,6 @@ int grade_combo(ComboState *combo, SimObservation obs)
 
 int grade_hit(SimObservation obs)
 {
-    
+    // TODO
     return 0;
 }

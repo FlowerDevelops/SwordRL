@@ -43,4 +43,7 @@ $(BUILD_DIR)/training: $(TRAINING_SRC) $(SIMULATOR_SRC:simulator/src/main.c=) | 
 clean:
 	rm -rf $(BUILD_DIR)
 
+bear:
+	bear -- make clean all
+
 rebuild: clean all

@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include "swordsim.h"
 #include "combo.h"
 #include "training.h"
@@ -23,7 +22,8 @@ int main(void)
         // 1 is Bot
         while (!sim->over) // While the match isnt over
         {
-            SimObservation *o0, *o1; // The two simulated players
+            SimObservation *o0 = NULL, *o1 = NULL; // The two simulated players
+
             sim_observe(sim, 0, o0);
             sim_observe(sim, 1, o1);
 

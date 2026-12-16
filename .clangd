@@ -1,4 +1,6 @@
 CompileFlags:
+  Compiler: gcc
   Add:
-    - -Itraining/src/include
-    - -Isimulator/include
+    - -std=c17
+    - -I/home/flower/SwordRL/simulator/include
+    - -I/home/flower/SwordRL/training/src/include
