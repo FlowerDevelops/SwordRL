@@ -1,13 +1,24 @@
 #include <math.h>
 #include "combo.h"
+#include "swordsim.h"
 
 int grade_aim(SimObservation obs);
 int grade_combo(ComboState *combo, SimObservation obs);
-int grade_hit(SimObservation obs);
+int grade_hit(Sim *sim, SimObservation obs);
 
-void set_score(int *score, ComboState *combo, SimObservation obs)
+static int did_hit(const Sim *sim, int player) {
+    for (int i = 0; i < sim->event_count; i++) {
+        const SimEvent *e = &sim->events[i];
+
+        if (e->type == SIM_EV_HIT && e->player == player)
+            return 1;
+    }
+    return 0;
+}
+
+void set_score(int *score, ComboState *combo, SimObservation obs, Sim *sim)
 {
-    *score = grade_aim(obs) + grade_combo(combo, obs) + grade_hit(obs);
+    *score = grade_aim(obs) + grade_combo(combo, obs) + grade_hit(sim, obs);
 }
 
 int grade_aim(SimObservation obs)
@@ -57,8 +68,19 @@ int grade_combo(ComboState *combo, SimObservation obs)
     return 0;
 }
 
-int grade_hit(SimObservation obs)
+int grade_hit(Sim *sim, SimObservation obs)
 {
-    // TODO
+    if (did_hit(sim, 0))
+    {
+        if (!obs.self.on_ground)
+        {
+            if (obs.self.vel.y <= 0)
+            {
+                return 10;
+            }
+            return 5;
+        }
+        return 1;
+    }
     return 0;
 }

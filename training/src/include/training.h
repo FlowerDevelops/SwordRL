@@ -2,7 +2,8 @@
 #define TRAINING_H
 
 #include "combo.h"
+#include "swordsim.h"
 
-void set_score(int *score, ComboState *combo, SimObservation obs);
+void set_score(int *score, ComboState *combo, SimObservation obs, Sim *sim);
 
 #endif
