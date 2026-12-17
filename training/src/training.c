@@ -68,19 +68,38 @@ int grade_combo(ComboState *combo, SimObservation obs)
     return 0;
 }
 
-int grade_hit(Sim *sim, SimObservation obs)
+int grade_crit(Sim *sim)
 {
-    if (did_hit(sim, 0))
-    {
-        if (!obs.self.on_ground)
-        {
-            if (obs.self.vel.y <= 0)
-            {
-                return 10;
-            }
-            return 5;
-        }
-        return 1;
-    }
-    return 0;
+    if (did_hit(sim, 0)) return 0;
+
+    return sim->last_hit[0].crit ? 10 : 0;
+}
+
+int grade_hit_quality(Sim *sim)
+{
+    if (!did_hit(sim, 0))
+        return 0;
+
+    const SimHitBreakdown *hit = &sim->last_hit[0];
+
+    int score = 0;
+
+    float charge = hit->attack_scale;
+
+    // Grade amount of charge 
+    if (charge > 1.0f)
+        charge = 1.0f;
+    if (charge < 0.0f)
+        charge = 0.0f;
+
+    score += (int)roundf(charge * 10.0f);
+
+    // Grade damage
+    if (hit->took_full_damage) score += 5;
+    else if (hit->was_hurt) score += 3;
+
+    // Grade kb
+    if (hit->knockback_attack) score += 5;
+    else if (hit->default_kb_power > 0.0f) score += 3;
+    return score;
 }
